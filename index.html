@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務知識庫檢視頁</title>
+<style>
+:root{--green:#14452F;--green-2:#2C6B4A;--sage:#E9EFE6;--gold:#9A6F12;--ink:#23231F;--muted:#5F645C;--paper:#FAF9F5;--rule:#D5DCD1;--warn:#FFF6DD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft JhengHei","Noto Sans TC","PingFang TC",system-ui,sans-serif;font-size:16px;line-height:1.8}
+button,input,select,textarea{font:inherit}
+.demo{background:var(--gold);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.85rem}
+.masthead{background:var(--green);color:#fff;padding:1.6rem 1.5rem 1.4rem}
+.inner{max-width:1180px;margin:0 auto}
+.agency{font-size:.82rem;letter-spacing:.18em;color:#B9CFBF;margin:0 0 .6rem}
+h1{margin:0;font-size:1.9rem}
+.subtitle{margin:.4rem 0 0;color:#C9DCCE;font-size:.95rem}
+.groups{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.1rem}
+.groups button{background:transparent;color:#fff;border:1px solid #6F9480;padding:.3rem .8rem;cursor:pointer;font-size:.9rem}
+.groups button.on{background:#fff;color:var(--green);font-weight:700;border-color:#fff}
+.record{border-bottom:1px solid var(--rule);background:#fff}
+.record dl{max-width:1180px;margin:0 auto;padding:.8rem 1.5rem;display:flex;flex-wrap:wrap;gap:1.8rem;font-size:.88rem}
+.record dt{color:var(--muted);font-size:.76rem;margin:0}
+.record dd{margin:.1rem 0 0;font-weight:600}
+.record .warn{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:2rem 1.5rem 6rem;display:grid;grid-template-columns:250px 1fr;gap:2.6rem;align-items:start}
+nav h2{font-size:.78rem;letter-spacing:.14em;color:var(--muted);margin:0 0 .6rem}
+nav ol{list-style:none;margin:0 0 1.6rem;padding:0;border-left:1px solid var(--rule)}
+nav button.kb{display:block;width:100%;text-align:left;background:none;border:none;border-left:3px solid transparent;margin-left:-2px;padding:.4rem .2rem .4rem .8rem;cursor:pointer;color:var(--ink);font-size:.93rem;line-height:1.5}
+nav button.kb:hover{background:var(--sage)}
+nav button.kb.on{color:var(--green);font-weight:700;border-left-color:var(--green)}
+.howto{background:#fff;border:1px solid var(--rule);padding:.9rem 1rem;font-size:.86rem}
+.howto strong{color:var(--green)}
+.howto ol{border:none;padding-left:1.2rem;list-style:decimal;margin:.4rem 0 0}
+.howto li{margin-bottom:.25rem}
+.kbtitle{margin:0 0 .3rem;font-size:1.55rem;color:var(--green)}
+.kbsub{margin:0 0 1.6rem;color:var(--muted);font-size:.92rem}
+section{margin:0 0 1.4rem;padding:1.1rem 1.3rem 1rem;background:#fff;border:1px solid var(--rule);border-left:5px solid #B9C2B5;scroll-margin-top:1rem}section.st-ok{border-left-color:var(--green-2)}section.st-fb{border-left-color:var(--gold)}
+.ttl{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.no{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--green);color:#fff;font-size:.88rem;font-weight:700;flex:0 0 auto}
+.chip{font-size:.78rem;padding:.05rem .55rem;border:1px solid #B9C2B5;color:var(--muted);background:#fff}.chip.ok{border-color:var(--green-2);color:var(--green-2);background:#F1F6EE}.chip.fb{border-color:#D9C48A;color:var(--gold);background:#FFFBEF}
+.acts{display:flex;gap:.6rem;justify-content:flex-end;border-top:1px dashed var(--rule);margin-top:.9rem;padding-top:.8rem}.acts .btn{padding:.4rem 1.1rem;font-size:.9rem}
+.prog{margin:0 0 .3rem;font-size:.9rem;font-weight:600;color:var(--green)}.bar{height:6px;background:var(--rule);margin-bottom:.7rem}.bar div{height:6px;background:var(--green-2);width:0}
+.secs{border-left:none!important}.secl{display:block;width:100%;text-align:left;background:none;border:none;padding:.28rem .2rem;cursor:pointer;font-size:.88rem;color:var(--muted)}.secl:hover{background:var(--sage)}.secl.ok{color:var(--green-2)}.secl.ok::after{content:'　✓'}.secl.fb{color:var(--gold)}.secl.fb::after{content:'　●'}
+.finish{background:#fff;border:2px solid var(--green);padding:1.1rem 1.3rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}.finish span{font-size:.9rem;color:var(--muted)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.sec-head{border-bottom:2px solid var(--green);padding-bottom:.45rem;margin-bottom:.8rem}
+.sec-head h3{margin:0;font-size:1.15rem;color:var(--green)}
+.tag{display:inline-block;margin-left:.6rem;font-size:.74rem;font-weight:400;color:var(--gold);border:1px solid #D9C48A;background:#FFFBEF;padding:0 .45rem;vertical-align:middle}.tag.real{color:var(--green-2);border-color:#A9C3B1;background:#F1F6EE}
+section.scoped{background:#F1F6EE;box-shadow:0 0 0 .6rem #F1F6EE}
+section p{margin:0 0 .6rem;white-space:pre-line}
+section h4{margin:1rem 0 .3rem;font-size:.98rem;color:var(--green-2)}section ul{margin:0 0 .6rem;padding-left:1.3rem}section li{margin-bottom:.3rem}
+.note{background:var(--sage);border-left:3px solid var(--green);padding:.7rem 1rem;font-size:.93rem;margin:.6rem 0}.note strong{color:var(--green)}
+table.data{width:100%;border-collapse:collapse;font-size:.93rem;margin:0 0 .6rem}table.data th{background:var(--green);color:#fff;text-align:left;font-weight:600;padding:.5rem .7rem}table.data td{border-bottom:1px solid var(--rule);padding:.5rem .7rem;vertical-align:top}table.data tr:nth-child(odd) td{background:#F2F5F0}table.kv th{width:9.5rem;background:#F2F5F0;color:var(--ink);border-bottom:1px solid var(--rule)}table.kv tr:nth-child(odd) td{background:none}
+.lv{display:inline-block;font-size:.8rem;padding:0 .45rem;border:1px solid var(--green-2);color:var(--green-2);white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:.6rem}.fig{background:#fff;padding:.9rem 1rem}.fig .v{font-size:1.8rem;font-weight:700;color:var(--green);line-height:1.15}.fig .l{font-size:.84rem;color:var(--muted);margin-top:.25rem}.small{font-size:.86rem;color:var(--muted)}
+section.ask{background:var(--warn);border-color:#E5CF8B;border-left-color:var(--gold)}
+section.ask .sec-head{border-bottom-color:var(--gold)}
+section.ask .sec-head h3{color:var(--gold)}
+.legend{background:var(--sage);border-left:3px solid var(--green);padding:.8rem 1rem;font-size:.86rem;margin:0 0 2rem}
+.agree{background:#fff;border:1px solid var(--rule);padding:1.1rem 1.2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.btn{font-size:.92rem;padding:.55rem 1.2rem;cursor:pointer;border:1px solid var(--green)}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-2)}
+.btn-ghost{background:#fff;color:var(--green)}
+.btn-ghost:hover{background:var(--sage)}
+.mine{margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+.mine h3{margin:0 0 .6rem;font-size:1.05rem;color:var(--green)}
+.mine table{width:100%;border-collapse:collapse;font-size:.86rem}
+.mine th{background:var(--green);color:#fff;text-align:left;padding:.4rem .6rem;font-weight:600}
+.mine td{border-bottom:1px solid var(--rule);padding:.4rem .6rem;vertical-align:top}
+.mine .empty{color:var(--muted);font-size:.9rem}
+.fab{position:fixed;right:1.5rem;bottom:1.5rem;background:var(--green);color:#fff;border:none;font-weight:600;padding:.8rem 1.3rem;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+dialog{border:none;padding:0;max-width:560px;width:calc(100% - 2rem);background:#fff;box-shadow:0 12px 44px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,40,30,.45)}
+.dlg-head{background:var(--green);color:#fff;padding:1rem 1.3rem}
+.dlg-head h3{margin:0;font-size:1.08rem}
+.dlg-head p{margin:.25rem 0 0;font-size:.84rem;color:#C9DCCE}
+form.dlg{padding:1.1rem 1.3rem 1.3rem}
+label{display:block;font-size:.84rem;color:var(--muted);margin:.8rem 0 .2rem}
+label:first-child{margin-top:0}
+label .req{color:#B3261E}
+input,select,textarea{width:100%;font-size:.94rem;padding:.45rem .6rem;border:1px solid #B9C2B5;background:var(--paper);color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.dlg-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.1rem}
+.where{font-size:.82rem;color:var(--muted);margin:.9rem 0 0;background:var(--sage);padding:.5rem .7rem}
+.result{padding:1.6rem 1.3rem;text-align:center}
+.result .mark{font-size:2rem;color:var(--green)}
+.result p{font-size:.94rem}
+.result .sub{color:var(--muted);font-size:.86rem}
+footer{border-top:1px solid var(--rule);background:#fff;padding:1.2rem 1.5rem;font-size:.82rem;color:var(--muted)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;gap:1.4rem}h1{font-size:1.5rem}.two{grid-template-columns:1fr}}
+@media print{.demo,.fab,.fb,nav,dialog,.agree,.mine{display:none!important}.wrap{display:block;padding:0}.masthead{background:#fff;color:#000;border-bottom:2px solid #000}.agency,.subtitle{color:#333}}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar"></div>
+<header class="masthead"><div class="inner">
+  <p class="agency">農業部農村發展及水土保持署　業務知識庫</p>
+  <h1>知識庫檢視頁</h1>
+  <p class="subtitle">請業務組逐段審閱本組知識庫內容，各段選擇「無意見」或「提出意見」，全部審閱後送出審閱結果。</p>
+  <div class="groups" id="groups" role="tablist" aria-label="業務組"></div>
+</div></header>
+<div class="record"><dl>
+  <div><dt>版本</dt><dd id="rVer"></dd></div>
+  <div><dt>資料日期</dt><dd id="rDate"></dd></div>
+  <div><dt>內容確認單位</dt><dd id="rUnit"></dd></div>
+  <div><dt>彙整單位</dt><dd>農村規劃組綜合企劃科</dd></div>
+  <div><dt>回饋期限</dt><dd class="warn" id="rDue"></dd></div>
+</dl></div>
+
+<div class="wrap">
+  <nav aria-label="知識庫清單與審閱進度">
+    <h2 id="navTitle"></h2>
+    <ol id="kbList"></ol>
+    <h2>審閱進度</h2>
+    <p class="prog" id="progText"></p>
+    <div class="bar"><div id="progBar"></div></div>
+    <ol id="secList" class="secs"></ol>
+  </nav>
+
+  <main>
+    <h2 class="kbtitle" id="kbTitle"></h2>
+    <p class="kbsub" id="kbSub"></p>
+
+    <div id="sections"></div>
+    <div class="finish">
+      <div><strong>送出審閱結果</strong><br><span id="finText"></span></div>
+      <button class="btn btn-primary" id="finBtn">送出審閱結果</button>
+    </div>
+    <div class="mine">
+      <h3>已送出之回饋（本機紀錄）</h3>
+      <div id="mineBox"></div>
+      <p style="margin:.8rem 0 0"><button class="btn btn-ghost" id="exportBtn">匯出成 CSV 檔</button></p>
+    </div>
+  </main>
+</div>
+
+<footer><div class="inner" id="foot"></div></footer>
+
+
+<dialog id="fbDlg" aria-labelledby="dlgTitle">
+  <div class="dlg-head"><h3 id="dlgTitle">提出回饋意見</h3><p id="dlgSub"></p></div>
+  <form class="dlg" id="fbForm">
+    <label for="f_kb">知識庫</label><input id="f_kb" readonly>
+    <label for="f_sec">段落</label><select id="f_sec"></select>
+    <label for="f_type">意見類型</label>
+    <select id="f_type">
+      <option>內容有誤，需更正</option><option>需補充或更新</option><option>分類歸屬或收錄範圍有意見</option><option>回覆待確認事項</option><option>用語建議</option><option>完成審閱</option>
+    </select>
+    <label for="f_content">意見內容 <span class="req">*</span></label>
+    <textarea id="f_content" required placeholder="請具體說明要修正或補充的內容"></textarea>
+    <label for="f_basis">依據文件（文件名稱、日期、頁次；沒有可免填）</label><input id="f_basis">
+    <div class="two">
+      <div><label for="f_unit">提出單位 <span class="req">*</span></label>
+        <select id="f_unit" required><option value="">請選擇</option><option>農村規劃組</option><option>農村建設組</option><option>產業發展及休閒組</option><option>保育治理組</option><option>坡地管理組</option><option>減災監測組</option><option>其他單位</option></select></div>
+      <div><label for="f_name">姓名 <span class="req">*</span></label><input id="f_name" required autocomplete="name"></div>
+    </div>
+    <p class="where" id="dlgWhere"></p>
+    <div class="dlg-actions"><button type="button" class="btn btn-ghost" id="cancelFb">取消</button><button type="submit" class="btn btn-primary">送出回饋</button></div>
+  </form>
+  <div class="result" id="fbResult" hidden>
+    <div class="mark" id="resMark">✓</div>
+    <p id="resMain"></p><p class="sub" id="resSub"></p>
+    <div class="dlg-actions" style="justify-content:center"><button type="button" class="btn btn-primary" id="closeRes">關閉</button></div>
+  </div>
+</dialog>
+<iframe name="fbSink" id="fbSink" title="回饋傳送" hidden></iframe>
+
+<script>
+/* ======================================================================
+   設定區：只有這一段需要由綜合企劃科修改
+   formAction ：Google 表單的送出網址（…/formResponse）。填了就直接寫入表單回應試算表。
+   entries    ：表單各題的欄位代號（entry.數字），與下列八個欄位一一對應。
+   mailTo     ：沒有設定表單時的備援，會開啟送件人的郵件軟體寄到這個信箱。
+   兩者都沒填時，回饋只會留在送件人這台電腦（可匯出 CSV），不會送到綜合企劃科。
+   ====================================================================== */
+const CONFIG = {
+  formAction: 'https://docs.google.com/forms/d/e/1FAIpQLScbWDT9_Y_cnDuNtXvU03uvJN2MqdnY08HLJZdJlNoYS1i0rA/formResponse',
+  entries: { kb:'entry.1638822355', group:'entry.46821783', section:'entry.1348744150', type:'entry.807005826', content:'entry.1855876630', basis:'entry.1154463445', unit:'entry.404343121', name:'entry.1553848645' },
+  mailTo: '',
+  version: 'v0.1',
+  dataDate: '截至115年10月31日',
+  deadline: '115年12月31日前',
+  sourceNote: '示範頁面：內容為示範用，部分數據與案例為虛擬，僅供說明檢視與回饋方式；回饋功能可實際送出。'
+};
+const DATA = [{"group":"農村規劃組","intro":"本組以建構農村空間規劃體系為政策主軸，推動農村發展政策與法制；農地管理與水土保持教育宣導為長期持續辦理的核心業務〔推論〕。綜合企劃科辦理的國際合作與重要輿情，以事件型紀錄收錄。","items":[{"name":"農村發展政策規劃","fields":{"現行業務定位":"研擬農村發展政策與法制，建構由全國到縣市的農村空間規劃體系，引導農村再生資源配置；116年起銜接農再第五期與農村發展重點區。","長期核心業務":"農村再生條例及子法研修；國土計畫農業部門（農村部分）、鄉村地區整體規劃與農村社區土地重劃之協助審查。","近期新增或強化方向":"農村政策白皮書（113年初稿、預定117年公告）；縣市農村再生總體計畫與農村再生發展區計畫（114年補助4縣、115年5縣、116年完成各縣市）；農村再生設施容許使用制度（新興）；總體計畫銜接發展重點區（116年）。","建議收錄範圍":"農村發展政策研析與政策白皮書、農村再生法制研修、農村空間規劃體系之建構（縣市農村再生總體計畫、農村再生發展區計畫）、國土計畫及鄉村地區規劃中之農村事項、農村再生設施容許使用制度，以及農村空間與宅院活化之政策推動與規劃決策支援。","分類界線及排除範圍":"社區層級的農村再生計畫審核與年度執行計畫，歸「健全農村支持體系」。農村再生設施容許的制度建立歸本項，個案議題研析歸農建組〔暫定〕。","主要依據":"114報告（農村發展科段落）〔文件〕；116簡報p9、p12〔文件〕；113亮點KPI 1與114年業務推動架構〔文件〕","待確認事項":"無"}},{"name":"農地管理","fields":{"現行業務定位":"執行農業用地利用的法定管理，維護農地資源與農業生產環境；近年重點在綠能、國土計畫與違規源頭管制。","長期核心業務":"農業用地變更使用審查（特定工廠、光電、產業及科學園區）、臨時使用與回饋金；農舍規範與督導；農業使用認定及證明；農業設施容許使用；農企業法人承受耕地；耕地分割；非都市土地分區劃定與調整審查；違規檢舉獎勵與地方稽查督導。","近期新增或強化方向":"農地接電源頭管制（113年試辦3縣市、114年全國）；農地工廠納管；光電變更適宜性快篩；農業設施容許辦法修正（綠能、剩餘資材循環）；營建剩餘土石方農地回填管理。","建議收錄範圍":"農業用地利用管理之法令研修、釋疑與審查，包括變更使用與臨時使用、農業使用認定、農業設施容許使用（含綠能設施）、農企業法人承受耕地、耕地分割及農舍；農地違規使用之源頭管制與地方查處督導；地方政府農地管理之補助與職能培訓；農地管理資訊系統。","分類界線及排除範圍":"山坡地範圍內的水土保持違規，歸「山坡地水土保持監督管理」。休閒農場內設施的許可，歸「休閒農業輔導管理」。","主要依據":"114報告（農村活化科、農地利用科段落）〔文件〕；116簡報p12〔文件〕；113亮點成果（二）（三）〔文件〕","待確認事項":"無"}},{"name":"農村發展及水土保持教育宣導","fields":{"現行業務定位":"推廣水土保持與農村發展知識，培養公眾與學校的認識與參與，並以本署出版與廣宣傳達政策成果。","長期核心業務":"水土保持教育推廣（酷學校、示範基地、行動車、行動劇、分署教育宣導）；18處水土保持戶外教室之維護與補助；水保志工；年報與季刊等出版品。","近期新增或強化方向":"酷學校推動2.0與大學社會責任（USR）合作；以NbS為主題的教材；Podcast與數位教育資源（水保酷學堂）；115年盤點戶外教室並研議退場機制。","建議收錄範圍":"水土保持與農村發展之教育推廣，包括學校扎根、示範基地、社區與公眾宣導、教材教具開發；水土保持戶外教室之營運維護與志工；本署出版品、數位教育資源及政策成果之發表與傳播（含社群媒體經營）。","分類界線及排除範圍":"各組自行辦理的業務專屬宣導，歸各該業務分類。排除：新聞輿情處理與新聞稿流程（綜合管理作業，不納入）。重要輿情事件歸「國際合作及重要輿情」。","主要依據":"114報告（綜合企劃科成果發表、農村發展科出版與教育段落）〔文件〕；116簡報p9、p11（廣宣與出版列教育推廣）〔文件〕","待確認事項":"無"}},{"name":"國際合作及重要輿情","fields":{"現行業務定位":"以事件型紀錄保存本署國際合作交流的過程與成果，以及需要本署關注、回應或追蹤的重要輿情事件，供年報、KPI統計與後續追蹤使用；屬綜合企劃科業務。","長期核心業務":"歷年國際交流活動及重要輿情事件之紀錄、統計與追蹤。","近期新增或強化方向":"114年編列「國際合作資源整合計畫」（900萬元）；116年國際事務改以「防災合作與交流推廣」行政委託辦理；輿情事件簿與AI輿情分析。","建議收錄範圍":"國際合作：全署國際合作與交流活動之事件紀錄（含各組辦理者），包括活動時間、國家、合作對象、參與人員、人次、場次與重要成果，以及合作備忘錄、協定等合作機制之簽署與執行紀錄，供年報及KPI統計使用。重要輿情：需要本署關注、回應或追蹤之重要事件，包括事件經過、本署回應及後續追蹤，收錄層級比照署長筆記本「重要關注」。","分類界線及排除範圍":"國際交流中的技術內容與研究成果（如防災科技合作報告、IPSI里山交流內容）歸各專業分類，本項只收活動紀錄與合作機制。輿情事件引發的業務處理（如違規案件查處）歸各業務分類，本項只收事件紀錄。排除：一般新聞、新聞稿、例行宣傳活動、每日早晚報，以及新聞與輿情管理系統之建置維運（綜合管理作業，不納入）。","主要依據":"113亮點KPI 2「推動農村水保署國際交流綜合業務及培育國際交流人才」〔文件〕；113亮點「六、國際合作」及重大輿情關注成果〔文件〕；114年業務推動架構「國際事務」〔文件〕；116簡報（國際事務改為行政委託）〔文件〕；分類設置與收錄層級依主管決議〔決議〕","待確認事項":"無"}}]},{"group":"農村建設組","intro":"本組以改善農村生活環境、維護里山地景及建立農村支持體系為主軸，116年起以「社區需求為主體、分署為區域資源整合平臺」推動。社區農村再生制度的分類歸屬與農村產業輔導的主責單位尚待確認。","items":[{"name":"強化農村基盤韌性","fields":{"現行業務定位":"改善農村生活環境與公共設施，並維持既有設施的安全與功能；由分署以區域整合方式推動。","長期核心業務":"農村社區整體環境改善與公共設施建設（生產環境及生活空間改善、社區道路、排水、景觀休憩設施）；農再工程執行與管理。","近期新增或強化方向":"農村發展重點區（承接區域亮點計畫，115年選定16處；116年區域亮點退場）；農再工程設施體檢與維護管理機制（114年試辦，新興）；景觀美學導入整體規劃；農村好行友善設施。","建議收錄範圍":"農村社區生活環境與公共設施之規劃、建設及維護管理，包括農村發展重點區與區域整合建設、景觀風貌與友善設施、農再工程設施體檢與維護管理，以及農再工程執行與農再計畫管理系統。","分類界線及排除範圍":"社區農再計畫審核與年度執行計畫制度歸「健全農村支持體系」，其建設類工程歸本項。工程品質制度與全署查核歸坡地組；工程生態檢核與減碳的制度歸保育組；區域農遊軸帶歸產休組「農村旅遊發展」〔暫定〕。","主要依據":"114報告（農村景觀科段落）〔文件〕；116簡報p15、p17（區域亮點退場）〔文件〕；筆記本「農村發展重點區」〔文件〕","待確認事項":"待查證：農漁村能源自主場域目前由哪個單位主辦？目前暫列本項。"}},{"name":"推動里山里海共榮","fields":{"現行業務定位":"以農村社區為主體維護里山生產地景，兼顧生態保育與在地生計，並與國際里山倡議接軌。","長期核心業務":"臺灣里山生態農村實踐（106年起）；國際里山倡議夥伴關係（IPSI）。","近期新增或強化方向":"縣市總合發展計畫「里山倡議實踐」主題（114年）；剩餘資材循環利用；企業ESG與大地藝術等專案（116年專簽）。","建議收錄範圍":"里山倡議之推動與實踐，包括社區生產地景維護、生態保育與在地生計並重之農村實踐、剩餘資材循環利用；國際里山倡議夥伴關係（IPSI）交流；相關企業與社會協力。「里海」之工作內容〔暫定，待確認〕。","分類界線及排除範圍":"一般社區生態保育類年度執行計畫歸「健全農村支持體系」〔暫定〕。集水區生態友善與工程生態檢核歸保育組「政策與調適治理」。","主要依據":"116簡報p15–p16〔文件〕；114報告（農村經營科其他業務）〔文件〕；113亮點「里山農村 全球渲染」〔文件〕；筆記本「IPSI社區」〔文件〕","待確認事項":"待查證：本署目前是否辦理「里海」相關業務？現有資料未見具體工作，收錄範圍暫以里山為主。"}},{"name":"健全農村支持體系","fields":{"現行業務定位":"以社區農村再生制度為基礎，因應高齡化與青年外移，建立農村照顧、文化與社區培力等支持體系；116年起接軌農再第五期。","長期核心業務":"社區農村再生計畫審核、年度農村再生執行計畫、縣市農村總合發展計畫；農再基金與中長程計畫統籌；農村文化保存與活用（109年起）；金牌農村、農村領航獎。","近期新增或強化方向":"綠色照顧擴大（111年起；115年236案；116年擴及青壯年綠照員、兒少陪伴、新住民）；年度執行計畫改由分署審查；農村再生服務平臺（新興）；培根移入並簡化、社區幹部回訓；縣市績效考評（金村獎）。","建議收錄範圍":"〔暫定〕以社區農村再生制度支持農村發展之業務，包括社區農村再生計畫審核與年度執行計畫、縣市農村總合發展計畫、培根與社區幹部培力、農村再生服務平臺；農村社區綠色照顧與全齡照顧服務；農村文化保存與活用；農村典範選拔與表揚；農再基金與中長程計畫統籌。","分類界線及排除範圍":"建設工程歸「強化農村基盤韌性」；一般農村人才課程歸產休組「農村人才培育」；食農教育依主辦組歸類。農村產業輔導（農村好物、好店、農村社區企業、地方創生）暫列本項，待確認主責後移轉，不視為本項現行核心。","主要依據":"116簡報p17「接軌農再五期，為農村支持體系扎根」、p18〔文件〕；114報告（設施營造科、農村經營科段落）〔文件〕；113亮點「培根業務統合」〔文件〕；社區農再制度歸入本項〔推論〕","待確認事項":"（1）目前建議：社區農村再生的制度面（計畫核定、培根、陪伴）歸本項，相關工程歸「強化農村基盤韌性」。請確認：是否同意？（議題1）（2）待查證：農村產業輔導（如農村社區企業）目前由哪個單位辦理？目前暫列本項。（議題2）"}}]},{"group":"產業發展及休閒組","intro":"本組業務由農村人才培育、青年回留農村，延伸至休閒農業輔導管理與農村旅遊發展，自114年起架構穩定。各項之間的界線及食農教育的主政單位尚待確認。","items":[{"name":"青年回留農村","fields":{"現行業務定位":"建構從學生到社會青年的陪伴體系，引導青年認識、參與農村，進而回鄉或留鄉解決農村問題。","長期核心業務":"青年認識農村與駐村體驗（大專生洄游農村、洄游農Stay）；校園與農村共創；青年回鄉行動與創新實踐之輔導獎勵。","近期新增或強化方向":"引入壯世代協助青年；串聯企業與地方創生；分署農村青年行動聚；116年青年與人培系統整併。","建議收錄範圍":"青年認識與參與農村（體驗、駐村、校園共創）、青年回鄉行動與創新實踐之輔導獎勵、青年在地陪伴與交流網絡，以及青年參與農村事務之跨域合作；代表計畫如大專生洄游農村、洄游農Stay、大專院校農村實踐共創、青年回鄉行動獎勵、青年回留農村創新計畫。","分類界線及排除範圍":"不限對象的課程與職能培訓，歸「農村人才培育」。分署農村人才輔導計畫同時含人才與青年工作，屬合併執行，依主要內容歸「農村人才培育」〔推論〕。","主要依據":"114報告（各科業務重點、青年洄游體系段落）〔文件〕；116簡報p21、p25、p35〔文件〕；113亮點KPI 1、114年KPI（壯世代）〔文件〕","待確認事項":"無"}},{"name":"農村人才培育","fields":{"現行業務定位":"建構全齡、跨領域的農村人才培訓體系與整合平台，提供農村發展與休閒產業所需人力。","長期核心業務":"休閒農業職能訓練（休農學院）；農村人才培育課程。","近期新增或強化方向":"農村人才培育整合平台與人才資料庫（114年試辦、116年整併）；三大族群核心課程；分署農村人才輔導計畫（116年）；農村食農教育推動機制。","建議收錄範圍":"農村人才培育體系之規劃與經營（全齡及跨領域課程、職能基準與認證、人才資料庫與培育平台）、休閒農業從業人員培訓、分署區域人才輔導與交流，以及農村食農教育之人才與推動機制〔暫定，主政待確認〕。","分類界線及排除範圍":"培根訓練屬社區農再程序，歸農建組「健全農村支持體系」。青年專屬體系歸「青年回留農村」。各專業課程的內容（如農地管理學程）歸各該業務，平台經營歸本項〔暫定〕。","主要依據":"114報告（人才培育整合平台、食農教育段落）〔文件〕；116簡報p22、p25–p26、p35〔文件〕","待確認事項":"目前建議：食農教育依實際辦理內容分別收錄，產休組辦理者歸本項，農建組辦理者歸「健全農村支持體系」；此為知識分類的收錄方式，不涉及業務職掌調整。請確認：是否同意？待查證：本署食農教育的實際主責單位。（議題3）"}},{"name":"休閒農業輔導管理","fields":{"現行業務定位":"依休閒農業輔導管理辦法，執行休閒農業區與休閒農場的劃定、許可、輔導與查核；管理取向由擴大輔導轉向品質管理與退場機制。","長期核心業務":"休閒農業輔導管理辦法研修（81年訂定）；休閒農業區劃定、輔導與評鑑；休閒農場申設、許可與查核。","近期新增或強化方向":"辦法通盤檢討（輔導、退場及廢止機制）；一般型與競爭型補助分流；評鑑簡化；分區產業輔導平台；休場申設AI預審。","建議收錄範圍":"休閒農業政策與法規研修、休閒農業區之劃定、輔導、評鑑與退場、休閒農場之申設審查、許可管理與查核、地方政府休閒農業管理之輔導與補助，以及相關管理資訊系統。","分類界線及排除範圍":"農遊商品、行銷、通路與認證，歸「農村旅遊發展」。休閒農場以外的農地容許使用，歸農規組「農地管理」。","主要依據":"114報告（休閒農業法規、休區、休場及痛點段落）〔文件〕；116簡報p21–p22、p27–p28〔文件〕","待確認事項":"無"}},{"name":"農村旅遊發展","fields":{"現行業務定位":"以農遊元素開發、場域認證、通路與國內外行銷，推動農業旅遊（農遊）產業發展，為農村休閒產業的市場出口。","長期核心業務":"田媽媽品牌輔導；農業易遊網；國內展會行銷（台灣美食展、台北國際旅展）。","近期新增或強化方向":"特色農業旅遊場域認證（108年起）與食農PLUS、永續行為PLUS；永續農遊與企業ESG媒合；區域農遊軸帶；農遊超市；農遊國際市場（116年由補助轉委辦）；臺灣農遊獎；田媽媽輔導層級簡化。","建議收錄範圍":"農業旅遊（農遊）產業之發展與推廣，包括農遊元素開發與場域優化（田媽媽農村料理、伴手、體驗遊程）、特色農業旅遊場域與永續農遊認證、區域農遊軸帶整合、農遊資訊平臺與通路（農業易遊網、農遊超市），以及國內外市場行銷與展會；分署區域農遊整合輔導〔暫定〕。","分類界線及排除範圍":"休閒農業區、休閒農場的法定管理歸「休閒農業輔導管理」。農村好物、好店等社區產業輔導不屬本項（主責待確認）。","主要依據":"114報告（田媽媽、認證、通路、國際市場段落）〔文件〕；116簡報p21–p22、p29–p37〔文件〕；113亮點（金質農遊大賞）〔文件〕","待確認事項":"目前建議：分署農村旅遊輔導與加值計畫暫歸本項。請確認：是否同意，或改歸「休閒農業輔導管理」？（議題4）"}}]},{"group":"保育治理組","intro":"本組主要業務包括集水區保育與調適治理、治山防災與農路改善、災害復建，以及水砂監測與工程減碳。其中中程計畫治理工程與災害復建為本組長期核心及歷年經費主體，宜在「工程管理與執行支援」中完整呈現〔推論〕。","items":[{"name":"政策與調適治理","fields":{"現行業務定位":"以自然解方（NbS）、生態檢核與循證治理推動集水區調適與區域整體治理，為本組坡地治理的政策方向。","長期核心業務":"工程生態檢核（96年起，含農村工程之制度與第三方查驗）；集水區生態資料庫。","近期新增或強化方向":"NbS集水區調適策略與示範區；韌性坡地補助1.0至2.0；緩衝綠帶企業認養；系統性治水（水及流域永續推動小組）與縣市管河川及區排上游保育（新興）；區域性水土保持規劃與資源盤點（116年增列，新興）；健康集水區評估指標。","建議收錄範圍":"集水區調適治理之政策與規劃（自然解方、調適示範區、健康集水區評估）、工程全生命週期生態檢核與生態資料庫、韌性坡地措施之推動、區域性水土保持規劃與資源盤點、系統性治水及跨部會流域治理協調，以及企業與社會協力。","分類界線及排除範圍":"韌性坡地措施的推動策略歸本項；一般農地水保補助的執行管理歸「工程管理與執行支援」〔暫定〕。治理工程的執行歸「工程管理與執行支援」。","主要依據":"114報告（核心目標、年度執行計畫、自然解方與水及流域永續推動小組段落）〔文件〕；116簡報p42–p43〔文件〕；113亮點KPI 3–4〔文件〕","待確認事項":"目前建議：調查規劃暫歸「工程管理與執行支援」；若改歸本項，收錄範圍需配合增列。（與議題5為同一事項）"}},{"name":"工程管理與執行支援","fields":{"現行業務定位":"本組量體核心：整體性治山防災、重劃區外緊急農路改善、天然災害復建與農地水保補助之規劃、審查、執行、進度管控與維護管理。","長期核心業務":"整體性治山防災（114–117年，核定144億元：野溪治理、崩塌地處理、野溪清疏）；重劃區外緊急農路改善（98年起，第四期114–117年82億元）、農路道安與橋梁評鑑；天然災害復建G1、H3勘審；大規模崩塌減災工程執行；蓄水池與農塘等農地水保補助；水庫集水區保育治理工程。","近期新增或強化方向":"重要構造物維護管理（116年第二輪巡查）；丹娜絲及七二八豪雨特別預算（至116年，屬災害驅動之短期增量）；工程先期作業與二階段核定；調查規劃改以專簽辦理（116年）。","建議收錄範圍":"〔暫定〕坡地與集水區治理工程之規劃、審議、執行及維護管理，包括整體性治山防災（野溪治理、崩塌地處理、野溪清疏）、重劃區外緊急農路改善與農路交通安全、天然災害復建（G1水土保持、H3農路）、大規模崩塌減災工程、水庫集水區保育治理工程、農地水土保持補助（蓄水池、農塘）、重要構造物維護管理，以及調查規劃、專案管理與工程進度經費管控。","分類界線及排除範圍":"大規模崩塌的潛勢、監測與計畫主政歸減災組，本項只收減災工程執行。工程品質制度與代部查核歸坡地組。特定水土保持區的劃定與廢止歸坡地組，區內治理工程歸本項〔暫定〕。","主要依據":"114報告（掌理事項、經費、三科分工、重要中程計畫、災害復建、農路段落）〔文件〕；116簡報p41（九類整併關係）、p43、p45（非委辦四類）〔文件〕；筆記本「治理工程與農路」〔文件〕","待確認事項":"（1）目前建議：本項完整收錄保育治理組核心工程，包括整體性治山防災、重劃區外緊急農路改善、天然災害復建及其執行管理。請確認：是否同意本項涵蓋上述核心工程？（議題6）（2）目前建議：調查規劃暫歸本項。請確認：是否同意，或改歸「政策與調適治理」？（議題5）"}},{"name":"監測／減碳與技術精進","fields":{"現行業務定位":"以水砂觀測、工程減碳與數位技術支撐治理決策；減碳與工程管考系統涵蓋水保及農村工程，屬全署性功能。","長期核心業務":"工程管考系統（90年建置，組改後整合農村）。","近期新增或強化方向":"水砂觀測站網擴充與水砂年報；工程減碳指引、碳盤查與碳排管控；低碳工法與再生材料（瀝青刨除料）；水庫集水區保育減砂評估；預算書與管考AI協審。","建議收錄範圍":"集水區水砂觀測與資料加值、水土保持與農村工程之減碳增匯（碳排管控、盤查、低碳工法與循環材料）、水庫集水區保育減砂評估、水保技術研發與推廣，以及工程管考系統與數位管理。","分類界線及排除範圍":"土石流與大規模崩塌的觀測歸減災組；水庫集水區的治理工程歸「工程管理與執行支援」。","主要依據":"114報告（水砂觀測、工程管考、減碳控管、循環利用段落）〔文件〕；116簡報p42–p43〔文件〕；113亮點KPI 1〔文件〕","待確認事項":"無"}}]},{"group":"坡地管理組","intro":"本組三項分別對應坡地調查、監督管理及工程事務三科，業務主軸長期穩定，涵蓋山坡地範圍劃定與查定、開發利用之水土保持監督管理，以及全署水土保持與農村工程事務。","items":[{"name":"山坡地資源調查","fields":{"現行業務定位":"依法劃定與檢討山坡地範圍、查定土地可利用限度、劃定特定水土保持區，為山坡地保育利用的管理基礎，屬行政處分性質。","長期核心業務":"山坡地範圍劃定及檢討變更（68年起）；山坡地土地可利用限度查定（113年收回本署辦理）；特定水土保持區劃定與廢止。","近期新增或強化方向":"特保區劃定加速（115年1月101區至9月114區）；山坡地劃出門檻提高（114年4月28日公告）；查定因應國土計畫；AI判釋山坡地境界線；公有山坡地放領盤點（114年議題）。","建議收錄範圍":"山坡地範圍之劃定與檢討變更、山坡地土地可利用限度查定、特定水土保持區之劃定、通盤檢討與廢止，以及相關調查、審議與資訊系統；公有山坡地放領之查註與盤點〔暫定〕。","分類界線及排除範圍":"山坡地內的開發審查與違規歸「山坡地水土保持監督管理」。特保區區內的治理工程歸保育組〔暫定〕。","主要依據":"坡地114報告Page 3、Page 7–10、Page 19–24〔文件〕；116簡報p49（公地放領查註列於本項）〔文件〕；筆記本「特定水土保持區」〔文件〕","待確認事項":"（1）待查證：公有山坡地放領目前是否仍由本署辦理？目前暫列本項。（2）目前建議：特定水土保持區的劃定、檢討與廢止暫歸本項，區內治理工程暫歸「工程管理與執行支援」。請確認：是否同意？待查證：坡地組與保育組的現行實際分工。"}},{"name":"山坡地水土保持監督管理","fields":{"現行業務定位":"監督山坡地開發利用之水土保持、查處違規並研修水保法規；正面臨山保條例廢止檢討與國土計畫帶來的制度轉換。","長期核心業務":"水土保持計畫與簡易水保審核監督；違規開發查報取締督導；衛星影像變異監測（87年起）；超限利用處理（81年起）；山坡地保育利用管理績效考核。","近期新增或強化方向":"水保法與山保條例同步修法；審監辦法與技術規範修正（114年）；超限利用擴大至13座水庫與敏感區（目標120年改正）；水保計畫AI預審與簡易水保AI申報；水保計畫永續生態標章（新興）。","建議收錄範圍":"山坡地開發利用之水土保持計畫審核與監督、山坡地違規使用之查報取締督導與衛星監測、超限利用處理、地方政府山坡地保育利用管理考核、水土保持法與山坡地保育利用條例及相關子法與技術規範之研修（含山坡地開發基金制度〔暫定〕），以及山坡地管理資訊系統。","分類界線及排除範圍":"平地農地違規歸農規組「農地管理」；水庫集水區保育工程歸保育組。排除：山坡地保育利用貸款與開發基金貸款作業（綜合管理庶務，不納入）。","主要依據":"坡地114報告Page 3、Page 11–13、Page 26–55〔文件〕；116簡報p50、p53〔文件〕；筆記本「坡地監督與管理」〔文件〕","待確認事項":"目前建議：山坡地開發基金的制度及法規研修資料歸本項，貸款執行作業不納入。請業務單位確認。"}},{"name":"水土保持及農村工程事務管理","fields":{"現行業務定位":"主政全署水保及農村工程的品質管理與職業安全衛生制度；116年起由直接抽驗轉向制度與督導。","長期核心業務":"工程代部查核、本署工程督導、三級品管；工務契約範本與施工規範。","近期新增或強化方向":"公共工程職業安全衛生與金安獎輔導；查核督導文件AI電子化；116年品質委託抽驗回歸分署二級品管。","建議收錄範圍":"本署水土保持及農村工程之品質管理制度（三級品管、查核與督導、品質抽驗與第三方查驗）、公共工程職業安全衛生管理、工程契約範本與施工規範，以及工程緊急搶險支援機制。","分類界線及排除範圍":"個案工程執行歸各業務分類。農建組「農再工程品質制度」中農再專屬的督導與無預警抽查，是否由本項統一收錄待確認。","主要依據":"坡地114報告Page 3、Page 14–16、Page 57–77〔文件〕；116簡報p51、p53〔文件〕；農建114報告「農再工程品質制度」〔文件〕","待確認事項":"目前建議：全署工程品質制度與代部查核歸本項；農再工程品質作業、汛期檢查等個案作業，歸各該工程所屬分類。請確認：是否同意此切分？（議題7）"}}]},{"group":"減災監測組","intro":"本組三項分別對應整備應變、調查監測及資料治理三科，以土石流及大規模崩塌防災為核心，近年擴及不安定土砂與堰塞湖等土砂災害類型，相關業務宜在分類定義中明確呈現〔推論〕。","items":[{"name":"整備應變與自主防災","fields":{"現行業務定位":"主管土石流及大規模崩塌之整備、警戒與應變，提升地方政府與社區的防災能量。","長期核心業務":"紅黃警戒發布（93年建立）與警戒基準值；應變小組（含農業部地震災害應變主政）；疏散避難計畫與保全清冊督導；兵推與實作演練；重機械待命；自主防災社區；土石流防災專員（94年起）。","近期新增或強化方向":"氣象情資研判與警戒精度、細胞廣播；3D地圖兵推；金質自主防災社區認證（113年）；公私協力（慈濟、NCDR）；水土林堰塞湖聯合演練。","建議收錄範圍":"土石流及大規模崩塌災害之防災法規與計畫、警戒基準與警戒發布、應變小組運作、地方政府防災整備（疏散避難、保全對象、演練、重機械待命）、自主防災社區與土石流防災專員，以及防災公私協力。","分類界線及排除範圍":"災害前後的警戒與應變作為歸本項；潛勢資料的調查與觀測歸「災害潛勢調查與監測」；災後復建工程歸保育組。","主要依據":"減災114報告（整備應變科段落）〔文件〕；116簡報p57、p59（一）〔文件〕；筆記本「土石流及大規模崩塌防災整備」〔文件〕；手冊大事記（89年災防法、2004年紅黃警戒）〔文件〕","待確認事項":"無"}},{"name":"災害潛勢調查與監測","fields":{"現行業務定位":"調查、更新並公開土砂災害潛勢，建置觀測監測網，主辦大規模崩塌中程計畫；管理的災害類型持續擴大。","長期核心業務":"土石流潛勢溪流調查（81年起）與每年公開；大規模崩塌潛勢區調查；第二類環境敏感區位查詢；觀測站網；重大土砂災例調查。","近期新增或強化方向":"大規模崩塌及不安定土砂防減災中程計畫第三期（116–121年）；115年大規模崩塌潛勢區新增15處；各分署大規模崩塌監測維運；AI智慧觀測；二次災害高風險區；堰塞湖監測與分級（114年新議題）。","建議收錄範圍":"土石流潛勢溪流與大規模崩塌潛勢區之調查、更新及公開、土砂災害觀測與監測系統（含AI智慧觀測）、重大土砂災例調查與二次災害評估、大規模崩塌及不安定土砂防減災中程計畫之推動、防災科技國際合作，以及堰塞湖監測與評估〔暫定〕。","分類界線及排除範圍":"不安定土砂的風險評估依116年架構歸「資料治理與技術發展」；大規模崩塌減災工程歸保育組；堰塞湖的應變演練歸「整備應變與自主防災」。","主要依據":"減災114報告（調查監測科段落、近期重要議題）〔文件〕；116簡報p57、p58（經費占60%）、p59（二）〔文件〕；筆記本〔文件〕","待確認事項":"目前建議：本署辦理的堰塞湖監測與評估資料暫歸本項，相關應變演練歸「整備應變與自主防災」；此為知識分類建議，不代表法定權責已確認。請確認：是否同意？待查證：本署對堰塞湖的法定權責。（議題8）"}},{"name":"資料治理與技術發展","fields":{"現行業務定位":"推動本署資料治理與空間資訊應用，並以土砂動態分析建立不安定土砂災害風險管理。","長期核心業務":"遙測與UAV圖資、BigGIS、圖書與歷史影像典藏；創新研究計畫補助與技術交流。","近期新增或強化方向":"不安定土砂風險管理（113年建立機制；114年屬調查監測、116年併入本項）；資料治理與開放共享；全臺新生崩塌緊急判釋。","建議收錄範圍":"不安定土砂災害風險管理（崩塌與殘坡判釋、土砂動態、危害模擬與潛勢公開）、本署資料治理與開放共享、遙測及無人機圖資與空間資訊平臺（BigGIS）、圖書與歷史影像典藏，以及防災技術研究發展與成果推廣。","分類界線及排除範圍":"各組自行產製的業務資料歸各組分類，本項只收全署資料治理制度與平臺；全署資訊基礎設施與內部AI應用不納入本分類架構。","主要依據":"減災114報告（資料治理科段落）〔文件〕；116簡報p57、p60（三）〔文件〕；113亮點KPI 3、114年業務執行計畫項目〔文件〕","待確認事項":"目前建議：不安定土砂風險管理依116年業務架構歸本項。請確認：是否同意，或改歸「災害潛勢調查與監測」？（議題8）"}}]}];
+const DEMO = {
+"農村發展政策規劃":{one:"以農村再生條例為基礎，建構由全國到縣市的農村空間規劃體系，引導農村再生資源配置。",
+ laws:[["農村再生條例","法律","農村再生政策方針、農村再生總體計畫與發展區計畫","99.08.04"],["國土計畫法","法律","國土計畫農業部門及鄉村地區整體規劃","109.04.21"]],
+ figs:[["16","農村發展重點區（處）"],["108","重點區涵蓋村里（個）"],["5","115年補助研擬總體計畫（縣）"]],
+ cases:[["○○縣農村再生總體計畫","○○縣","全縣農村空間發展定位與分區構想"],["○○農村再生發展區","○○縣○○鄉","發展區計畫與設施容許使用制度試辦"]],
+ terms:[["農村再生","Rural Regeneration"],["農村再生總體計畫","Rural Regeneration Master Plan"],["農村發展重點區","Rural Development Priority Area"]]},
+"農地管理":{one:"依法管理農業用地利用，維護農地資源與農業生產環境。",
+ laws:[["農業發展條例","法律","農業用地變更使用、農舍、耕地分割及農企業法人承受耕地","115.11.20"],["申請農業用地作農業設施容許使用審查辦法","法規命令","農業設施容許使用審查（含綠能設施）","114.12.31"],["農業用地興建農舍辦法","法規命令","農舍興建資格與管理","111.11.01"]],
+ figs:[["X,XXX","農業用地變更使用審查（件）"],["XXX","農業設施容許使用抽查（件）"],["XX","地方政府農地管理職能培訓（場）"]],
+ cases:[["○○縣農地接電源頭管制","○○縣","違規農地源頭管制試辦與推廣"],["○○光電案適宜性快篩","○○縣○○鄉","光電變更使用審查流程精進"]],
+ terms:[["農業用地","agricultural land"],["農業設施","agricultural facilities"],["農舍","farmhouse"]]},
+"農村發展及水土保持教育宣導":{one:"推廣水土保持與農村發展知識，培養公眾與學校的認識與參與。",
+ laws:[["水土保持法","法律","水土保持教育宣導之推動","115.11.20"],["環境教育法","法律","環境教育設施場所認證與課程","106.11.29"]],
+ figs:[["18","水土保持戶外教室（處）"],["XX","水土保持酷學校（所）"],["X,XXX","年度教育宣導參與（人次）"]],
+ cases:[["○○水土保持戶外教室","臺中市○○區","崩塌地治理成果結合環境教育場域"],["○○國小水土保持酷學校","南投縣○○鄉","校園水土保持扎根課程"]],
+ terms:[["水土保持戶外教室","soil and water conservation outdoor classroom"],["水土保持","soil and water conservation"],["環境教育","environmental education"]]},
+"國際合作及重要輿情":{one:"以事件型紀錄保存本署國際合作交流成果與重要輿情事件，供年報、統計與後續追蹤使用。",
+ laws:[],lawNote:"本項無專屬法規，依農業部及本署國際合作、新聞輿情相關作業規定辦理。",
+ figs:[["43","115年1至10月重要輿情回應（則）"],["XX","年度國際交流活動（場）"],["XX","交流國家（國）"]],
+ cases:[["臺泰水土保持技術交流","泰國","技術教材、教案與互訪交流"],["國際研討會專題報告","—","本署首長於國際研討會發表防災經驗"]],
+ terms:[["國際合作","international cooperation"],["合作備忘錄","Memorandum of Understanding (MOU)"],["技術交流","technical exchange"]]},
+"強化農村基盤韌性":{one:"改善農村生活環境與公共設施，並維持既有設施的安全與功能。",
+ laws:[["農村再生條例","法律","農村社區公共設施與生活環境改善","99.08.04"],["農村再生基金收支保管及運用辦法","法規命令","基金用途與支用範圍","—"]],
+ figs:[["584","115年農村建設工程（件）"],["5.49","115年建設工程經費（億元）"],["107","其中原住民族地區（件）"]],
+ cases:[["○○社區生活環境改善","苗栗縣○○鄉","公共設施與排水改善"],["○○農村發展重點區跨域建設","雲林縣○○鄉","分署整合區域資源辦理"]],
+ terms:[["農村再生","Rural Regeneration"],["農村建設","rural construction"],["公共設施","public facilities"]]},
+"推動里山里海共榮":{one:"以農村社區為主體維護里山生產地景，兼顧生態保育與在地生計，並與國際里山倡議接軌。",
+ laws:[["農村再生條例","法律","農村生態、文化與地景之保育","99.08.04"]],
+ figs:[["13","IPSI會員社區（處）"],["80","全國潛力社區（處）"],["XX","里山地景維護面積（公頃）"]],
+ cases:[["○○里山聚落","花蓮縣○○鄉","水梯田復育、生態與生產共存"],["○○里海社區","新北市○○區","漁村地景與社區共管"]],
+ terms:[["里山倡議","Satoyama Initiative"],["國際里山倡議夥伴關係網絡","International Partnership for the Satoyama Initiative (IPSI)"],["集水區","watershed"]]},
+"健全農村支持體系":{one:"以社區農村再生制度與培力、照顧、產業等支持體系，支持農村社區自主發展。",
+ laws:[["農村再生條例","法律","社區農村再生計畫、培根訓練與年度執行計畫","99.08.04"]],
+ figs:[["1,125","核定農村再生社區（處）"],["236","115年綠色照顧（案）"],["261","農村企業輔導累計（家）"],["103.2","企業輔導產值（億元）"]],
+ cases:[["○○金牌農村","宜蘭縣○○鄉","社區治理典範"],["○○綠色照顧站","嘉義縣○○鄉","全齡照顧與農事療育"]],
+ terms:[["農村再生","Rural Regeneration"],["培根訓練","Empowerment Training Program"],["綠色照顧","Green Care"]]},
+"青年回留農村":{one:"支持青年返鄉或留鄉發展，為農村注入創新與經營人力。",
+ laws:[["農村再生條例","法律","農村人力培育與產業活化","99.08.04"]],
+ figs:[["2,380","青年回（留）鄉（人次）"],["4,875","帶動就業（人次）"],["XX","年度青年提案（件）"]],
+ cases:[["○○青年返鄉創業","臺南市○○區","在地農產加值與品牌經營"],["○○大專生駐村團隊","屏東縣○○鄉","駐村實作與社區共創"]],
+ terms:[["青年返鄉","youth returning to rural communities"],["農村創業","rural entrepreneurship"],["地方創生","regional revitalization"]]},
+"農村人才培育":{one:"培育農村發展所需的各類人才，建立課程與認證制度。",
+ laws:[["農村再生條例","法律","農村人力培育","99.08.04"],["食農教育法","法律","食農教育推動與專業人員","111.05.04"]],
+ figs:[["XX,XXX","年度培訓參與（人次）"],["XXX","開設課程（班）"],["XX","食農教育推廣場域（處）"]],
+ cases:[["○○農村人才培育課程","彰化縣","依態度、知識、技能設計之系列課程"],["○○食農教育場域","高雄市○○區","在地食材與農事體驗"]],
+ terms:[["人才培育","talent cultivation"],["食農教育","food and agricultural education"],["培訓課程","training course"]]},
+"休閒農業輔導管理":{one:"辦理休閒農業區劃定與休閒農場許可，輔導休閒農業經營品質。",
+ laws:[["農業發展條例","法律","休閒農業之定義與輔導","115.11.20"],["休閒農業輔導管理辦法","法規命令","休閒農業區劃定、休閒農場許可與管理","113.07.03"]],
+ figs:[["115","休閒農業區（區）"],["590","休閒農場（場）"],["423","營業中休閒農場（家）"],["110","年產值（億元）"]],
+ cases:[["○○休閒農業區","宜蘭縣○○鄉","區域特色產業與遊程整合"],["○○休閒農場","苗栗縣○○鄉","許可登記與經營輔導"]],
+ terms:[["休閒農業","leisure agriculture"],["休閒農業區","leisure agriculture area"],["休閒農場","leisure farm"]]},
+"農村旅遊發展":{one:"整合農村旅遊資源與通路，推動農遊行程與國內外行銷。",
+ laws:[["農業發展條例","法律","休閒農業與農村旅遊之推動","115.11.20"],["發展觀光條例","法律","觀光產業與旅遊安全相關規範","114.11.28"]],
+ figs:[["2,984","年遊客數（萬人次）"],["351","農遊超市上架業者（家）"],["900","農遊行程（條）"],["104","田媽媽（家）"]],
+ cases:[["○○農遊行程","臺東縣○○鄉","季節限定農事體驗行程"],["○○田媽媽","新竹縣○○鄉","在地食材料理與品牌輔導"]],
+ terms:[["農村旅遊","rural tourism"],["農業旅遊","agritourism"],["田媽媽","Tian Mama"]]},
+"政策與調適治理":{one:"研訂保育治理政策，以集水區為單元辦理氣候變遷調適治理。",
+ laws:[["水土保持法","法律","集水區治理與水土保持處理維護","115.11.20"],["氣候變遷因應法","法律","氣候變遷調適策略","112.02.15"]],
+ figs:[["1,612","野溪清疏累計核辦（件）"],["7,696.25","清疏土砂量（萬方）"],["XX","年度調適治理集水區（處）"]],
+ cases:[["○○溪集水區調適治理","高雄市○○區","上中下游整體調適治理"],["○○野溪清疏","南投縣○○鄉","汛期前清疏與土砂去化"]],
+ terms:[["集水區","watershed"],["緩衝綠帶","vegetation buffer strip"],["水土保持","soil and water conservation"]]},
+"工程管理與執行支援":{one:"辦理治理工程的審議、管理與災後復建支援。",
+ laws:[["水土保持法","法律","水土保持處理與維護、治山防災工程","115.11.20"],["政府採購法","法律","工程採購與履約管理","108.05.22"]],
+ figs:[["1,898","災後專案審議核定（件）"],["65.47","專案核定經費（億元）"],["4,777","111至114年工程體檢（件）"],["345","115年農路設施改善（公里）"]],
+ cases:[["丹娜絲颱風及0728豪雨災後復建","中南部地區","專案審議與復建工程"],["○○水庫集水區保育治理","桃園市○○區","重要供水水庫集水區治理"]],
+ terms:[["治山防災","watershed management and erosion control"],["水庫集水區","reservoir watershed"],["天然災害","natural hazard"]]},
+"監測／減碳與技術精進":{one:"辦理工程生態檢核、減碳與治理技術精進。",
+ laws:[["水土保持法","法律","水土保持技術規範與處理維護","115.11.20"],["氣候變遷因應法","法律","溫室氣體減量與碳匯","112.02.15"]],
+ figs:[["13","採強化生態檢核之重要水庫集水區（座）"],["XX","工程碳排盤查（件）"],["XX","技術精進研究（項）"]],
+ cases:[["○○工程生態檢核","新竹縣○○鄉","生態敏感區工程分級檢核"],["○○低碳工法示範","臺中市○○區","就地取材與減碳工法"]],
+ terms:[["生態檢核","ecological check"],["水庫集水區","reservoir watershed"],["減碳","carbon reduction"]]},
+"山坡地資源調查":{one:"辦理山坡地範圍劃定、土地可利用限度查定與特定水土保持區劃定。",
+ laws:[["山坡地保育利用條例","法律","山坡地範圍劃定與土地可利用限度查定","115.11.20"],["水土保持法","法律","特定水土保持區之劃定與長期水土保持計畫","115.11.20"]],
+ figs:[["114","特定水土保持區累計劃定（區）"],["66","現存特定水土保持區（區）"],["5","劃定作業中（區）"]],
+ cases:[["○○特定水土保持區","新竹縣○○鄉","劃定與長期水土保持計畫"],["○○山坡地可利用限度查定","臺東縣","查定作業與成果公告"]],
+ terms:[["特定水土保持區","Designated Soil and Water Conservation Area"],["山坡地","slopeland"],["坡地保育","slopeland conservation"]]},
+"山坡地水土保持監督管理":{one:"監督山坡地開發利用之水土保持，查處違規並研修水土保持法規。",
+ laws:[["水土保持法","法律","水土保持計畫、違規處罰與限期改正","115.11.20"],["山坡地保育利用條例","法律","山坡地超限利用之處理","115.11.20"],["水土保持計畫審核監督辦法","法規命令","計畫審核、施工監督與完工檢查","114.09.09"]],
+ figs:[["1,046","115年違規查報（件）"],["3,677","115年水土保持計畫受理（件）"],["39","115年衛星影像變異監測（次）"],["7,013","115年偵測變異點（件）"]],
+ cases:[["○○違規開發查處案","新北市○○區","衛星變異點通報與查處流程"],["簡易水土保持線上申報","—","簡易水保申報書線上申辦"]],
+ terms:[["水土保持法","Soil and Water Conservation Act"],["山坡地保育利用條例","Slopeland Conservation and Utilization Act"],["水土保持計畫","Soil and Water Conservation Plan"]]},
+"水土保持及農村工程事務管理":{one:"辦理全署水土保持與農村工程的制度、品質與事務管理。",
+ laws:[["政府採購法","法律","工程採購、履約與品質管理","108.05.22"],["水土保持法","法律","水土保持工程之處理與維護","115.11.20"]],
+ figs:[["X,XXX","年度工程督導（件）"],["XX","工程品質查核（件）"],["XX","技術人員訓練（場）"]],
+ cases:[["○○工程品質查核","嘉義縣○○鄉","施工品質查核與改善追蹤"],["○○優良工程","花蓮縣○○鄉","優良農村建設工程評選"]],
+ terms:[["水土保持","soil and water conservation"],["工程品質","construction quality"],["督導查核","supervision and audit"]]},
+"整備應變與自主防災":{one:"辦理土石流及大規模崩塌的防災整備、應變與社區自主防災。",
+ laws:[["災害防救法","法律","災害整備、應變及疏散避難","114.05.28"],["水土保持法","法律","土石流災害防治","115.11.20"]],
+ figs:[["52,783","保全清冊（人）"],["3,819","防災專員累計（人）"],["628","自主防災社區（村里）"],["60・176","115年演練 實作・兵推（場）"]],
+ cases:[["○○自主防災社區","南投縣○○鄉","防災演練與疏散避難規劃"],["防災專員培訓","—","年度培訓與回訓"]],
+ terms:[["防災社區","community-based disaster management"],["保全對象","protected objects"],["土石流","debris flow"]]},
+"災害潛勢調查與監測":{one:"調查土石流與大規模崩塌潛勢，建置觀測與預警。",
+ laws:[["災害防救法","法律","災害潛勢調查與警戒發布","114.05.28"],["水土保持法","法律","土石流潛勢溪流調查與防治","115.11.20"]],
+ figs:[["1,753","土石流潛勢溪流（條）"],["94","大規模崩塌潛勢區（處）"],["48","土砂觀測站（站）"],["118","自動雨量站（站）"]],
+ cases:[["○○大規模崩塌潛勢區監測","高雄市○○區","觀測站建置與警戒值訂定"],["○○土石流觀測站","南投縣○○鄉","長期觀測與即時影像"]],
+ terms:[["土石流潛勢溪流","potential debris flow torrent"],["風險評估","risk assessment"],["監測系統","monitoring system"]]},
+"資料治理與技術發展":{one:"整合防災資料與資訊系統，發展判釋與分析技術。",
+ laws:[["災害防救法","法律","災害資訊蒐集、通報與公開","114.05.28"],["資通安全管理法","法律","資通系統防護與管理","114.09.24"]],
+ figs:[["287","115年衛星判釋新生崩塌（筆）"],["108.7","新生崩塌面積（公頃）"],["XX","防災資料開放（項）"]],
+ cases:[["○○防災資訊平臺","—","潛勢、觀測與警戒資訊整合"],["衛星影像崩塌判釋","—","新生崩塌自動判釋與通報"]],
+ terms:[["災害潛勢","disaster potentials"],["風險管理","risk management"],["開放資料","open data"]]}
+};
+const SECTIONS = ['業務概述','法規依據','沿革','現況數據','重要成果','代表案例','中英對照用語','收錄範圍與分類界線','待確認事項','資料來源與維護'];
+const DOCS = [['113亮點','114年度施政重點及113年度業務創新亮點'],['114報告','各組向新任署長業務報告'],['筆記本','數位署長筆記本'],['116簡報','116年度委辦計畫先期作業核定會議簡報'],['114年業務推動架構','114年業務推動架構']];
+function buildSections(g,it){
+  const F=k=>clean(it.fields[k]); const d=DEMO[it.name]||{laws:[],figs:[],cases:[],terms:[]};
+  const parts=s=>{ const out=[]; let cur='', dep=0; for(const ch of s){ if(ch==='（'||ch==='(')dep++; if(ch==='）'||ch===')')dep=Math.max(0,dep-1); if((ch==='；'||ch==='。')&&dep===0){ if(cur.trim())out.push(cur.trim()); cur=''; } else cur+=ch; } if(cur.trim())out.push(cur.trim()); return out; };
+  const hist=parts(F('近期新增或強化方向')).filter(x=>/\d{3}年/.test(x));
+  const basis=it.fields['主要依據']||''; const docs=DOCS.filter(x=>basis.indexOf(x[0])>=0).map(x=>x[1]);
+  return {
+    '業務概述':[{p:F('現行業務定位')},{h:'主要工作',list:parts(F('長期核心業務'))}],
+    '法規依據':d.laws.length?[{table:['法規名稱','層級','與本項相關重點','最近修正'],rows:d.laws,w:['30%','13%','','14%']}]:[{p:d.lawNote||'本項無專屬法規。'}],
+    '沿革':hist.length?[{list:hist}]:[{p:'本項沿革整理中。'}],
+    '現況數據':[{figs:d.figs},{small:'資料日期：截至115年10月31日｜提供單位：'+g.group}],
+    '重要成果':[{list:parts(F('近期新增或強化方向'))}],
+    '代表案例':[{table:['案例名稱','區位','特色重點'],rows:d.cases,w:['34%','20%','']}],
+    '中英對照用語':[{table:['中文','英文（對外統一用語）'],rows:d.terms,w:['36%','']}],
+    '收錄範圍與分類界線':[{h:'收錄範圍',p:F('建議收錄範圍')},{h:'分類界線及排除範圍',p:F('分類界線及排除範圍')}],
+    '待確認事項':[{p:F('待確認事項')}],
+    '資料來源與維護':[{kv:[['依據文件',docs.length?docs.join('、'):'各組業務資料'],['內容確認單位',g.group],['彙整單位','農村規劃組綜合企劃科'],['更新頻率','現況數據每月；法規依據、沿革、重要成果每半年；代表案例每年']]}]
+  };
+}
+function renderBlocks(sec,blocks){
+  blocks.forEach(b=>{
+    if(b.h) sec.appendChild(el('h4',null,b.h));
+    if(b.p) sec.appendChild(el('p',null,b.p));
+    if(b.note&&b.p2){ const n=el('div',{class:'note'}); n.appendChild(el('strong',null,b.note+'：')); n.appendChild(document.createTextNode(b.p2)); sec.appendChild(n); }
+    if(b.list){ const ul=el('ul'); b.list.forEach(x=>ul.appendChild(el('li',null,x))); sec.appendChild(ul); }
+    if(b.table){ const t=el('table',{class:'data'}), tr=el('tr'); b.table.forEach((h,i)=>{ const th=el('th',null,h); if(b.w&&b.w[i]) th.style.width=b.w[i]; tr.appendChild(th); }); t.appendChild(tr);
+      b.rows.forEach(r=>{ const row=el('tr'); r.forEach((c,i)=>{ const td=el('td'); if(b.table[i]==='層級') td.appendChild(el('span',{class:'lv'},c)); else td.textContent=c; row.appendChild(td); }); t.appendChild(row); }); sec.appendChild(t); }
+    if(b.figs){ const box=el('div',{class:'figs'}); b.figs.forEach(x=>{ const c=el('div',{class:'fig'}); c.appendChild(el('div',{class:'v'},x[0])); c.appendChild(el('div',{class:'l'},x[1])); box.appendChild(c); }); sec.appendChild(box); }
+    if(b.small) sec.appendChild(el('p',{class:'small'},b.small));
+    if(b.kv){ const t=el('table',{class:'data kv'}); b.kv.forEach(r=>{ const row=el('tr'); row.appendChild(el('th',null,r[0])); row.appendChild(el('td',null,r[1])); t.appendChild(row); }); sec.appendChild(t); }
+  });
+}
+const LS_KEY = 'ardswc_kb_feedback_v1';
+
+const $ = id => document.getElementById(id);
+let gi = 0, ki = 0;
+const channel = () => CONFIG.formAction ? 'form' : (CONFIG.mailTo ? 'mail' : 'none');
+const clean = s => (s||'').replace(/<br\s*\/?>/gi,'\n').replace(/\*\*/g,'').replace(/〔[^〕]*〕/g,'').replace(/（議題\d+）/g,'').trim();
+
+function el(tag, attrs, text){ const e=document.createElement(tag); if(attrs) for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; return e; }
+
+function renderGroups(){
+  const box=$('groups'); box.textContent='';
+  DATA.forEach((g,i)=>{ const b=el('button',{type:'button',role:'tab','aria-selected':i===gi},g.group+'（'+g.items.length+'）'); if(i===gi)b.className='on'; b.onclick=()=>{gi=i;ki=0;render();}; box.appendChild(b); });
+}
+function renderList(){
+  const g=DATA[gi]; $('navTitle').textContent=g.group+'的知識庫';
+  const ol=$('kbList'); ol.textContent='';
+  g.items.forEach((it,i)=>{ const li=el('li'); const b=el('button',{type:'button',class:'kb'+(i===ki?' on':'')},it.name); b.onclick=()=>{ki=i;render();window.scrollTo({top:0});}; li.appendChild(b); ol.appendChild(li); });
+}
+function renderKb(){
+  const g=DATA[gi], it=g.items[ki];
+  $('kbTitle').textContent=it.name;
+  $('kbSub').textContent=g.group;
+  $('rUnit').textContent=g.group;
+  const box=$('sections'); box.textContent='';
+  const S=buildSections(g,it); const st=getSt()[it.name]||{};
+  SHOWN=SECTIONS.filter(f=>!(f==='待確認事項' && (S[f][0].p===''||S[f][0].p==='無')));
+  SHOWN.forEach((f,i)=>{
+    const isAsk=(f==='待確認事項'); const state=st[f]||'';
+    const sec=el('section',{id:'sec'+i,class:(isAsk?'ask ':'')+(state?'st-'+state:'')});
+    const head=el('div',{class:'sec-head'});
+    const left=el('div',{class:'ttl'}); left.appendChild(el('span',{class:'no'},String(i+1))); left.appendChild(el('h3',null,isAsk?'待確認事項':f));
+    left.appendChild(el('span',{class:'chip '+(state||'none')},state==='ok'?'無意見':state==='fb'?(isAsk?'已回覆':'已提出意見'):(isAsk?'待回覆':'未審閱')));
+    head.appendChild(left); sec.appendChild(head);
+    renderBlocks(sec,S[f]);
+    const acts=el('div',{class:'acts'});
+    if(!isAsk){ const ok=el('button',{type:'button',class:'btn btn-ghost'},'無意見'); ok.onclick=()=>{ setSt(it.name,f,'ok'); renderKb(); }; acts.appendChild(ok); }
+    const fb=el('button',{type:'button',class:'btn btn-primary','aria-label':'對「'+f+'」提出意見'},isAsk?'回覆':'提出意見'); fb.onclick=()=>openDlg(f,isAsk?'回覆待確認事項':null); acts.appendChild(fb);
+    sec.appendChild(acts); box.appendChild(sec);
+  });
+  renderProgress(it.name);
+}
+let SHOWN=[]; const shown=()=>SHOWN;
+function getSt(){ try{ return JSON.parse(localStorage.getItem(LS_KEY+'_st')||'{}'); }catch(e){ return MEM; } }
+const MEM={};
+function setSt(kb,sec,v){ const a=getSt(); a[kb]=a[kb]||{}; a[kb][sec]=v; MEM[kb]=a[kb]; try{ localStorage.setItem(LS_KEY+'_st',JSON.stringify(a)); }catch(e){} }
+function renderProgress(kb){
+  const st=getSt()[kb]||{}; const done=SHOWN.filter(f=>st[f]).length, all=SHOWN.length;
+  $('progText').textContent='已審閱 '+done+'／'+all+' 段'; $('progBar').style.width=(all?Math.round(done/all*100):0)+'%';
+  const ol=$('secList'); ol.textContent='';
+  SHOWN.forEach((f,i)=>{ const li=el('li'); const b=el('button',{type:'button',class:'secl '+(st[f]||'none')},(i+1)+'　'+f); b.onclick=()=>{ const e=document.getElementById('sec'+i); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); }; li.appendChild(b); ol.appendChild(li); });
+  const fin=done===all; $('finBtn').disabled=!fin;
+  $('finText').textContent=fin?'本項各段均已審閱，請送出審閱結果。':'尚有 '+(all-done)+' 段未審閱，全部審閱後方可送出。';
+}
+function renderStatic(){
+  $('demoBar').textContent=CONFIG.sourceNote;
+  $('rVer').textContent=CONFIG.version; $('rDate').textContent=CONFIG.dataDate; $('rDue').textContent=CONFIG.deadline;
+  const where={form:'回饋將送交綜合企劃科彙整。',mail:'送出時會開啟您的郵件軟體，請按「傳送」寄給綜合企劃科。',none:'（尚未設定收件位置）回饋目前只會留在這台電腦，請匯出 CSV 檔交給綜合企劃科。'}[channel()];
+  $('dlgWhere').textContent=where; $('dlgSub').textContent='由綜合企劃科查證後統一更新';
+  $('foot').textContent='農業部農村發展及水土保持署　業務知識庫檢視頁｜版本 '+CONFIG.version+'｜彙整單位：農村規劃組綜合企劃科';
+}
+function render(){ renderGroups(); renderList(); renderKb(); }
+
+/* ---------- 回饋 ---------- */
+const dlg=$('fbDlg'), form=$('fbForm'), res=$('fbResult');
+function openDlg(section,type){
+  const g=DATA[gi], it=g.items[ki];
+  form.hidden=false; res.hidden=true;
+  $('f_kb').value=it.name;
+  const sel=$('f_sec'); sel.textContent='';
+  ['整頁'].concat(SECTIONS).forEach(f=>sel.appendChild(el('option',null,f)));
+  sel.value=section||'整頁';
+  if(type) $('f_type').value=type;
+  if(type==='完成審閱'){ const st=getSt()[it.name]||{}; const a=shown().filter(x=>st[x]==='ok'), b=shown().filter(x=>st[x]==='fb'); $('f_content').value='已完成審閱。無意見：'+(a.length?a.join('、'):'無')+'；已提出意見：'+(b.length?b.join('、'):'無')+'。'; }
+  if(!$('f_unit').value){ try{ const u=localStorage.getItem(LS_KEY+'_unit'); if(u)$('f_unit').value=u; const n=localStorage.getItem(LS_KEY+'_name'); if(n)$('f_name').value=n; }catch(e){} }
+  dlg.showModal(); $('f_content').focus();
+}
+function loadMine(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)||'[]'); }catch(e){ return []; } }
+function saveMine(a){ try{ localStorage.setItem(LS_KEY,JSON.stringify(a)); }catch(e){} }
+function renderMine(){
+  const a=loadMine(), box=$('mineBox'); box.textContent='';
+  if(!a.length){ box.appendChild(el('p',{class:'empty'},'尚無紀錄。')); return; }
+  const t=el('table'), h=el('tr'); ['時間','知識庫','段落','類型','意見內容','傳送方式'].forEach(x=>h.appendChild(el('th',null,x))); t.appendChild(h);
+  a.slice().reverse().forEach(r=>{ const tr=el('tr'); [r.time,r.kb,r.section,r.type,r.content,r.sent].forEach(x=>tr.appendChild(el('td',null,x))); t.appendChild(tr); });
+  box.appendChild(t);
+}
+function sendToForm(rec){
+  const f=el('form',{method:'POST',action:CONFIG.formAction,target:'fbSink','accept-charset':'UTF-8'}); f.style.display='none';
+  Object.keys(CONFIG.entries).forEach(k=>{ if(CONFIG.entries[k]){ const i=el('input',{type:'hidden',name:CONFIG.entries[k]}); i.value=rec[k]||''; f.appendChild(i); } });
+  document.body.appendChild(f); f.submit(); setTimeout(()=>f.remove(),3000);
+}
+function sendByMail(rec){
+  const subject='【知識庫回饋】'+rec.kb+'－'+rec.section+'（'+rec.unit+'）';
+  const body=['知識庫：'+rec.kb,'業務組：'+rec.group,'段落：'+rec.section,'意見類型：'+rec.type,'意見內容：',rec.content,'','依據文件：'+(rec.basis||'（未填）'),'提出單位：'+rec.unit,'姓名：'+rec.name,'檢視頁版本：'+CONFIG.version].join('\n');
+  location.href='mailto:'+encodeURIComponent(CONFIG.mailTo)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+form.onsubmit=e=>{
+  e.preventDefault();
+  const g=DATA[gi];
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  const rec={ time:(d.getFullYear()-1911)+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),
+    kb:$('f_kb').value, group:g.group, section:$('f_sec').value, type:$('f_type').value, content:$('f_content').value.trim(),
+    basis:$('f_basis').value.trim(), unit:$('f_unit').value, name:$('f_name').value.trim(), version:CONFIG.version };
+  const ch=channel();
+  if(ch==='form'){ sendToForm(rec); rec.sent='已送出（回饋紀錄表）'; }
+  else if(ch==='mail'){ sendByMail(rec); rec.sent='已開啟郵件，待按傳送'; }
+  else { rec.sent='未傳送（僅存本機）'; }
+  const a=loadMine(); a.push(rec); saveMine(a);
+  try{ localStorage.setItem(LS_KEY+'_unit',rec.unit); localStorage.setItem(LS_KEY+'_name',rec.name); }catch(e){}
+  if(rec.section!=='整頁'){ setSt(rec.kb,rec.section,'fb'); renderKb(); }
+  renderMine();
+  $('resMark').textContent = ch==='none' ? '!' : '✓';
+  $('resMain').textContent = {form:'回饋已送出。',mail:'已開啟郵件軟體，請在郵件視窗按「傳送」才算送出。',none:'尚未設定收件位置，這筆回饋只存在這台電腦。'}[ch];
+  $('resSub').textContent = ch==='none' ? '請用頁面下方「匯出成 CSV 檔」，把檔案交給綜合企劃科。' : '本筆回饋已列入頁面下方之本機紀錄。';
+  form.hidden=true; res.hidden=false; $('f_content').value=''; $('f_basis').value='';
+};
+$('cancelFb').onclick=()=>dlg.close();
+$('closeRes').onclick=()=>dlg.close();
+$('finBtn').onclick=()=>openDlg('整頁','完成審閱');
+$('exportBtn').onclick=()=>{
+  const a=loadMine(); if(!a.length){ alert('目前沒有可匯出的回饋。'); return; }
+  const cols=['time','kb','group','section','type','content','basis','unit','name','version','sent'];
+  const head=['時間','知識庫','業務組','段落','意見類型','意見內容','依據文件','提出單位','姓名','檢視頁版本','傳送方式'];
+  const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+  const csv='﻿'+[head.map(q).join(',')].concat(a.map(r=>cols.map(c=>q(r[c])).join(','))).join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const link=el('a',{href:url,download:'知識庫回饋_'+(a[0].unit||'')+'.csv'}); document.body.appendChild(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+renderStatic(); render(); renderMine();
+</script>
+</body>
+</html>
